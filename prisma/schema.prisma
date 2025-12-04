@@ -1,0 +1,173 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+//
+// ENUM
+//
+
+enum StatusPeminjaman {
+  PENDING     // Menunggu persetujuan admin
+  APPROVED    // Disetujui
+  DITOLAK     // Ditolak
+  DIBATALKAN  // Dibatalkan
+  SELESAI     // Telah selesai
+  WAITING     // Dalam antrean menunggu slot kosong
+}
+
+enum StatusAkhir {
+  SELESAI
+  DIBATALKAN
+}
+
+enum StatusDokumen {
+  VALID
+  REVISI
+  DITOLAK
+}
+
+enum JenisPeminjam {
+  MAHASISWA
+  EKSTERNAL
+}
+
+enum JenisSarpras {
+  AUDITORIUM
+  LAPANGAN
+  RUANG_RAPAT
+}
+
+enum JenisDokumen {
+  KAK
+  SURAT_DISPOSISI
+  PEMBATALAN
+}
+
+//
+// MODELS
+//
+
+model User {
+  user_id         Int            @id @default(autoincrement())
+  nama            String
+  email           String         @unique
+  no_hp           String?
+  jenis_peminjam  JenisPeminjam
+  identitas       String         @unique       // NIM/NIP/email eksternal
+  telegram_id     BigInt?        @unique
+
+  // ✅ Verifikasi satu kali via OTP
+  otp             String?        // 🔒 Kode OTP terakhir
+  otp_expires_at  DateTime?      // ⏰ Batas waktu OTP
+  verifikasi      Boolean        @default(false)
+
+  peminjaman      Peminjaman[]
+  log_aktivitas   AuditLog[]
+}
+
+model AdminUPNVJ {
+  admin_id     Int         @id @default(autoincrement())
+  NIP          String      @unique
+  nama         String
+  email        String
+  password     String
+  telegram_id  BigInt?     @unique
+
+  peminjaman   Peminjaman[]
+}
+
+model Message {
+  category     String      @id
+  content      String      @db.LongText
+}
+
+model Sarpras {
+  sarpras_id     Int              @id @default(autoincrement())
+  nama_sarpras   String
+  deskripsi      String           @db.Text
+  lokasi         String
+  kapasitas      Int
+  jenis          JenisSarpras
+  peminjaman     Peminjaman[]
+  updatedAt      DateTime         @updatedAt
+}
+
+model Organisasi {
+  organisasi_id     Int          @id @default(autoincrement())
+  nama_organisasi   String
+  peminjaman        Peminjaman[]
+}
+
+model Peminjaman {
+  peminjaman_id      Int                 @id @default(autoincrement())
+  user_id            Int
+  sarpras_id         Int
+  adminupnvj_id      Int
+  organisasi_id      Int
+  detail_organisasi  String?
+  alasan_pinjam      String              @db.Text
+  tgl_pengajuan      DateTime            @default(now())
+  tgl_pinjam         DateTime
+  jam_mulai          DateTime
+  jam_selesai        DateTime
+  status             StatusPeminjaman    @default(PENDING)
+  status_akhir       StatusAkhir?
+  evaluasi_admin     String?             @db.LongText
+
+  user               User                @relation(fields: [user_id], references: [user_id])
+  sarpras            Sarpras             @relation(fields: [sarpras_id], references: [sarpras_id])
+  adminUPNVJ         AdminUPNVJ          @relation(fields: [adminupnvj_id], references: [admin_id])
+  organisasi         Organisasi          @relation(fields: [organisasi_id], references: [organisasi_id])
+
+  dokumen            DokumenPeminjaman[]
+  alat_dipinjam      PeminjamanAlat[]
+  updatedAt          DateTime            @updatedAt
+}
+
+model DokumenPeminjaman {
+  id              Int            @id @default(autoincrement())
+  peminjaman_id   Int
+  jenis           JenisDokumen
+  file_path       String
+  tanggal_upload  DateTime
+  status_dokumen  StatusDokumen  @default(VALID)
+  catatan_revisi  String?
+  is_revisi       Boolean        @default(false)
+
+  peminjaman      Peminjaman     @relation(fields: [peminjaman_id], references: [peminjaman_id])
+  updatedAt       DateTime       @updatedAt
+}
+
+model Alat {
+  id              Int               @id @default(autoincrement())
+  nama_alat       String
+  stok_total      Int
+  stok_tersedia   Int
+  peminjamanAlat  PeminjamanAlat[]
+  updatedAt       DateTime          @updatedAt
+}
+
+model PeminjamanAlat {
+  id             Int         @id @default(autoincrement())
+  peminjaman_id  Int
+  alat_id        Int
+  jumlah         Int         @default(1)
+
+  peminjaman     Peminjaman  @relation(fields: [peminjaman_id], references: [peminjaman_id])
+  alat           Alat        @relation(fields: [alat_id], references: [id])
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  aksi       String
+  detail     String?
+  timestamp  DateTime @default(now())
+
+  user       User     @relation(fields: [user_id], references: [user_id])
+}

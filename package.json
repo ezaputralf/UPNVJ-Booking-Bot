@@ -1,0 +1,52 @@
+{
+  "name": "upnvjbookingbot",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "server": "nodemon src/index.js",
+    "seed": "nodemon src/config/seed.js",
+    "migrate": "npx prisma migrate dev",
+    "webhook": "node src/webhook.js",
+    "reset:db": "prisma migrate reset --force --skip-seed && node src/config/seed.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "prisma": {
+    "seed": "node ./src/config/seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "axios": "^1.8.4",
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^3.0.2",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "dotenv": "^16.5.0",
+    "error-handler": "^1.0.0",
+    "express": "^4.21.2",
+    "form-data": "^4.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "module": "^1.2.5",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.12.0",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2",
+    "nodemon": "^3.1.9",
+    "prisma": "^6.6.0",
+    "rate-limit": "^0.1.1",
+    "telegraf": "^4.16.3"
+  },
+  "devDependencies": {
+    "@ngrok/ngrok": "^1.5.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "dotenv-cli": "^8.0.0",
+    "jest": "^29.7.0",
+    "ngrok": "^5.0.0-beta.2"
+  },
+  "description": ""
+}

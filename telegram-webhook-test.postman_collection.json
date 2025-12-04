@@ -1,0 +1,29 @@
+{
+  "info": {
+    "_postman_id": "afcc2b94-xxxx-xxxx-xxxx-b06c1aa6d9cf",
+    "name": "Webhook Telegram Test 20 User",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Send Dummy Update to Webhook",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"update_id\": 99999999,\n  \"message\": {\n    \"message_id\": 123,\n    \"from\": {\n      \"id\": 123456789,\n      \"is_bot\": false,\n      \"first_name\": \"Tester\"\n    },\n    \"chat\": {\n      \"id\": 123456789,\n      \"first_name\": \"Tester\",\n      \"type\": \"private\"\n    },\n    \"date\": 1714800000,\n    \"text\": \"/start\"\n  }\n}"
+        },
+        "url": {
+          "raw": "https://9064-125-165-188-210.ngrok-free.app/bot7767009735:AAHXVk-hZtPs-X5-xOo60X5-uwPztYUTha8",
+          "protocol": "https",
+          "host": ["9064-125-165-188-210", "ngrok", "io"],
+          "path": ["bot7767009735:AAHXVk-hZtPs-X5-xOo60X5-uwPztYUTha8"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

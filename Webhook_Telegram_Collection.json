@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Webhook Telegram Bot Dummy Test",
+    "description": "Koleksi untuk menguji performa webhook Telegram Bot dengan payload dummy (bukan command). Tujuannya untuk mengukur response time, bukan untuk menguji alur bot.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Dummy Webhook Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"update_id\": 20000001,\n  \"message\": {\n    \"message_id\": 1,\n    \"from\": {\n      \"id\": 987654321,\n      \"is_bot\": false,\n      \"first_name\": \"Tester\",\n      \"username\": \"dummy_user\"\n    },\n    \"chat\": {\n      \"id\": 987654321,\n      \"type\": \"private\" },\n    \"date\": 1746353990,\n    \"text\": \"dummy webhook test\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/bot{{bot_token}}",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["bot{{bot_token}}"]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status harus 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Respon < 100ms\", function () {",
+              "  pm.expect(pm.response.responseTime).to.be.below(100);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "bot_token",
+      "value": "7767009735:AAHXVk-hZtPs-X5-xOo60X5-uwPztYUTha8"
+    }
+  ]
+}

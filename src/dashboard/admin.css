@@ -1,0 +1,180 @@
+/* =======================
+   Global & Body
+======================= */
+body {
+  background-color: #f8f9fa;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* =======================
+   Navbar
+======================= */
+#mainNavbar {
+  background-color: #343a40;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  color: #fff !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: #ccc !important;
+  padding: 0.75rem 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.nav-link.active {
+  color: #fff !important;
+  border-bottom: 2px solid #ffffff;
+}
+
+.navbar-nav .dropdown-menu {
+  font-family: 'Poppins', sans-serif;
+}
+
+.navbar-nav .nav-item {
+  margin-left: 5px;
+}
+
+/* =======================
+   Main Content
+======================= */
+main {
+  margin-top: 80px;
+  padding-bottom: 40px;
+}
+h3 {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* =======================
+   Table Base Styling
+======================= */
+.table-responsive {
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table thead th,
+table tbody td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 14px 20px;
+  font-size: 14px;
+}
+
+thead th {
+  font-weight: 600;
+  background-color: #f0f0f0;
+  border-bottom: 2px solid #dee2e6;
+  white-space: nowrap;
+}
+
+/* =======================
+   Badge & Status
+======================= */
+.badge {
+  font-size: 0.8rem;
+  padding: 5px 8px;
+}
+
+.badge-container {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+}
+
+/* =======================
+   Dokumen & Aksi Column
+======================= */
+td:nth-child(7),
+th:nth-child(7) {
+  min-width: 140px;
+}
+
+td:nth-child(8),
+th:nth-child(8) {
+  min-width: 180px;
+  white-space: nowrap;
+}
+
+/* Tombol Aksi */
+.tombol-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+.tombol-aksi button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* =======================
+   DataTables & Forms
+======================= */
+.dataTables_wrapper .dataTables_filter input,
+input[type="date"],
+select,
+input[type="text"],
+input[type="number"],
+textarea {
+  border-radius: 0.25rem;
+  border: 1px solid #ced4da;
+  padding: 0.375rem 0.75rem;
+  width: 100%;
+}
+
+/* =======================
+   Modal Customizations
+======================= */
+.modal-header {
+  background-color: #343a40;
+  color: #ffffff;
+}
+.modal-title {
+  font-weight: bold;
+}
+#loanDetailModal .list-group-item {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* =======================
+   Responsive Adjustments
+======================= */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.5rem;
+  }
+  .nav-link {
+    font-size: 0.9rem;
+  }
+  h3 {
+    font-size: 1.4rem;
+  }
+  .table {
+    font-size: 0.85rem;
+  }
+  table thead th,
+  table tbody td {
+    font-size: 12.5px;
+    padding: 10px;
+  }
+  .tombol-aksi {
+    flex-direction: column;
+  }
+}

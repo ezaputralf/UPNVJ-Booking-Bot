@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Admin</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
+
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNavbar">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Dashboard Admin</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto d-flex align-items-center gap-2" role="tablist">
+          <li class="nav-item d-flex align-items-center gap-2">
+            <a class="nav-link active" id="riwayatLoans-tab" data-bs-toggle="tab" href="#riwayatLoansTab" role="tab">Peminjaman</a>
+            <!-- Badge akan ditambahkan di sini oleh JavaScript -->
+          </li>          
+          <li class="nav-item">
+            <a class="nav-link" id="userData-tab" data-bs-toggle="tab" href="#userDataTab" role="tab">Data Pengguna</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="resourceData-tab" data-bs-toggle="tab" href="#resourceDataTab" role="tab">Sarana & Prasarana</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="alatData-tab" data-bs-toggle="tab" href="#alatDataTab" role="tab">Data Alat</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="orgData-tab" data-bs-toggle="tab" href="#orgDataTab" role="tab">Organisasi</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="actionsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Aksi
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="edit_message.html?category=faq">Edit FAQ</a></li>
+              <li><a class="dropdown-item" href="edit_message.html?category=panduan">Edit Panduan</a></li>
+              <li><a class="dropdown-item" href="edit_message.html?category=syarat">Edit Syarat</a></li>
+              <li><a class="dropdown-item" href="edit_message.html?category=peraturan">Edit Peraturan</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" id="refreshBtn" href="#">Muat Ulang Data</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+
+  <!-- MAIN CONTENT -->
+  <main class="container mt-5 pt-5">
+    <div class="tab-content" id="dashboardTabContent">
+
+      <!-- TAB: Riwayat Peminjaman -->
+      <div class="tab-pane fade show active" id="riwayatLoansTab" role="tabpanel">
+        <h3>Daftar Peminjaman</h3>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3">
+            <label for="filterStart" class="form-label">Dari Tanggal</label>
+            <input type="date" id="filterStart" class="form-control">
+          </div>
+          <div class="col-md-3">
+            <label for="filterEnd" class="form-label">Sampai Tanggal</label>
+            <input type="date" id="filterEnd" class="form-control">
+          </div>
+          <div class="col-md-3">
+            <label for="filterStatus" class="form-label">Status</label>
+            <select id="filterStatus" class="form-select">
+              <option value="">Semua</option>
+              <option value="PENDING">Pending</option>
+              <option value="WAITING">Menunggu (Antrean)</option>
+              <option value="APPROVED">Disetujui</option>
+              <option value="DITOLAK">Ditolak</option>
+              <option value="DIBATALKAN">Dibatalkan</option>
+            </select>
+          </div>
+          <div class="col-md-3 d-flex align-items-end">
+            <button id="applyFilter" class="btn btn-primary w-100">Terapkan Filter</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table id="riwayatLoansTable" class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama Pengguna</th>
+                <th>Sarana & Prasarana</th>
+                <th>Tanggal Peminjaman</th>
+                <th>Waktu Peminjaman</th>
+                <th>Status</th>
+                <th>Dokumen</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="riwayatLoansBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: Data Pengguna -->
+      <div class="tab-pane fade" id="userDataTab" role="tabpanel">
+        <h3>Data Pengguna</h3>
+        <div class="table-responsive">
+          <table id="userDataTable" class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>No HP</th>
+                <th>Tipe Pengguna</th>
+              </tr>
+            </thead>
+            <tbody id="userDataBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: Sarana & Prasarana -->
+      <div class="tab-pane fade" id="resourceDataTab" role="tabpanel">
+        <h3>Data Sarana & Prasarana</h3>
+        <button id="btnAddResource" class="btn btn-primary mb-3">Tambah Sarpras</button>
+        <div class="table-responsive">
+          <table id="resourceDataTable" class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Deskripsi</th>
+                <th>Kapasitas</th>
+                <th>Lokasi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="resourceDataBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="alatDataTab" role="tabpanel">
+        <h3>Data Alat</h3>
+        <button id="btnAddAlat" class="btn btn-primary mb-3">Tambah Alat</button>
+        <div class="table-responsive">
+          <table id="alatDataTable" class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama Alat</th>
+                <th>Stok Total</th>
+                <th>Stok Tersedia</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="alatDataBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: Organisasi -->
+      <div class="tab-pane fade" id="orgDataTab" role="tabpanel">
+        <h3>Data Organisasi</h3>
+        <button id="btnAddOrg" class="btn btn-primary mb-3">Tambah Organisasi</button>
+        <div class="table-responsive">
+          <table id="orgDataTable" class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama Organisasi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="orgDataBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+
+  <!-- Modals -->
+
+  <!-- Loan Detail Modal -->
+  <div class="modal fade" id="loanDetailModal" tabindex="-1" aria-labelledby="loanDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+         <div class="modal-header">
+           <h5 class="modal-title" id="loanDetailModalLabel">Loan Detail</h5>
+           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+         <div class="modal-body" id="loanDetailContent">
+           <!-- Detail data akan diisi di sini -->
+         </div>
+         <div class="modal-footer">
+           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Disposisi Modal -->
+  <div class="modal fade" id="disposisiModal" tabindex="-1" aria-labelledby="disposisiModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+         <div class="modal-header">
+           <h5 class="modal-title" id="disposisiModalLabel">Upload Disposisi</h5>
+           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+         <div class="modal-body">
+           <form id="disposisiForm" enctype="multipart/form-data">
+             <div class="mb-3">
+               <label for="disposisiFile" class="form-label">Pilih File PDF Disposisi</label>
+               <input type="file" class="form-control" id="disposisiFile" name="disposisiFile" accept="application/pdf" required>
+             </div>
+             <input type="hidden" id="disposisiLoanId" name="peminjaman_id" autocomplete="off">
+             <button type="submit" class="btn btn-primary">Upload & Approve</button>
+           </form>
+         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resource Modal -->
+  <div class="modal fade" id="resourceModal" tabindex="-1" aria-labelledby="resourceModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+         <div class="modal-header">
+           <h5 class="modal-title" id="resourceModalLabel">Add/Edit Resource</h5>
+           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+         <div class="modal-body">
+           <form id="resourceForm">
+             <input type="hidden" id="resourceId" name="resourceId">
+             <div class="mb-3">
+               <label for="resourceName" class="form-label">Name</label>
+               <input type="text" class="form-control" id="resourceName" name="resourceName" required autocomplete="organization-title" placeholder="Resource name">
+             </div>
+             <div class="mb-3">
+               <label for="resourceDesc" class="form-label">Description</label>
+               <textarea class="form-control" id="resourceDesc" name="resourceDesc" required autocomplete="off" placeholder="Description"></textarea>
+             </div>
+             <div class="mb-3">
+               <label for="resourceCapacity" class="form-label">Capacity</label>
+               <input type="number" class="form-control" id="resourceCapacity" name="resourceCapacity" required autocomplete="off" placeholder="Capacity">
+             </div>
+             <div class="mb-3">
+               <label for="resourceLocation" class="form-label">Location</label>
+               <input type="text" class="form-control" id="resourceLocation" name="resourceLocation" required autocomplete="street-address" placeholder="Location">
+             </div>
+             <div class="mb-3">
+              <label for="resourceJenis" class="form-label">Jenis Sarpras</label>
+              <select class="form-select" id="resourceJenis" required>
+                <option value="">Pilih jenis...</option>
+                <option value="AUDITORIUM">Auditorium</option>
+                <option value="LAPANGAN">Lapangan</option>
+                <option value="RUANG_RAPAT">Ruang Rapat</option>
+              </select>
+            </div>            
+             <button type="submit" class="btn btn-primary">Save Resource</button>
+           </form>
+         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="alatModal" tabindex="-1" aria-labelledby="alatModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="alatModalLabel">Tambah/Edit Alat</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="alatForm">
+            <input type="hidden" id="alatId" name="alatId">
+            <div class="mb-3">
+              <label for="namaAlat" class="form-label">Nama Alat</label>
+              <input type="text" class="form-control" id="namaAlat" name="namaAlat" required>
+            </div>
+            <div class="mb-3">
+              <label for="stokTotal" class="form-label">Stok Total</label>
+              <input type="number" class="form-control" id="stokTotal" name="stokTotal" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Organization Modal -->
+  <div class="modal fade" id="orgModal" tabindex="-1" aria-labelledby="orgModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+         <div class="modal-header">
+           <h5 class="modal-title" id="orgModalLabel">Add/Edit Organization</h5>
+           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+         <div class="modal-body">
+           <form id="orgForm">
+             <input type="hidden" id="orgId" name="orgId">
+             <div class="mb-3">
+               <label for="orgName" class="form-label">Organization Name</label>
+               <input type="text" class="form-control" id="orgName" name="orgName" required autocomplete="organization" placeholder="Organization name">
+             </div>
+             <button type="submit" class="btn btn-primary">Save Organization</button>
+           </form>
+         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Libraries -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+  <!-- Custom JavaScript -->
+  <script src="admin.js"></script>
+</body>
+</html>
